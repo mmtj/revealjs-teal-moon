@@ -1,0 +1,134 @@
+/**
+ * teal-moon theme for reveal.js
+ * Based on the Moon/Solarized theme.
+ *
+ * - Title & regular slides: original Moon/Solarized colors
+ * - Divider slides: teal background
+ * - Font: Roboto
+ * - Left-aligned body, centered headings
+ * - Non-title/divider headings at 75% of content size
+ *
+ * Build: sass --load-path=node_modules/reveal.js/dist/theme teal-moon.scss teal-moon.css
+ */
+
+@import "../template/mixins";
+@import "../template/settings";
+
+// ---------------------------------------------------------------
+// Fonts
+// ---------------------------------------------------------------
+@import url(https://fonts.googleapis.com/css?family=Roboto:400,500,700,400italic,700italic);
+
+$mainFontSize: 42px;
+$mainFont: "Roboto", sans-serif;
+$headingFont: "Roboto", sans-serif;
+
+// ---------------------------------------------------------------
+// Original Moon (Solarized) palette
+// ---------------------------------------------------------------
+$base03:    #002b36;
+$base02:    #073642;
+$base01:    #586e75;
+$base00:    #657b83;
+$base0:     #839496;
+$base1:     #93a1a1;
+$base2:     #eee8d5;
+$base3:     #fdf6e3;
+$yellow:    #b58900;
+$orange:    #cb4b16;
+$red:       #dc322f;
+$magenta:   #d33682;
+$violet:    #6c71c4;
+$blue:      #268bd2;
+$cyan:      #2aa198;
+$green:     #859900;
+
+// Your divider teal (adjust to taste)
+$teal:      #00796b;
+$teal-dark: #004d40;
+
+// ---------------------------------------------------------------
+// Override theme settings
+// ---------------------------------------------------------------
+$mainColor: $base1;            // regular slide text
+$headingColor: $base2;         // headings on regular slides
+$headingTextShadow: none;
+$backgroundColor: $base03;     // dark solarized background everywhere
+$linkColor: $blue;
+$linkColorHover: lighten($linkColor, 20%);
+$selectionBackgroundColor: $magenta;
+
+// Headings on regular slides: 75% of main font size
+$heading1Size: 1.8em;   // 75% of the usual 2.5em
+$heading2Size: 1.4em;   // 75% of ~1.9em
+$heading3Size: 0.98em;  // 75% of ~1.3em
+$heading4Size: 0.75em;  // 75% of 1em
+
+@include light-bg-text-color(#222);
+
+@import "../template/theme";
+
+// ---------------------------------------------------------------
+// teal-moon specifics
+// ---------------------------------------------------------------
+
+// Headings (and only headings) centered; body stays left-aligned
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  text-align: center;
+}
+
+// ---------------------------------------------------------------
+// Title slides (.title or first slide) — original Moon look
+// ---------------------------------------------------------------
+.reveal .slides section.title h1 {
+  font-size: 2.5em; // title slide keeps FULL heading size
+}
+
+// ---------------------------------------------------------------
+// Divider slides — teal background, FULL-SIZE headings
+// Usage: <section class="divider"><h2>Chapter 2</h2></section>
+// ---------------------------------------------------------------
+.reveal .slides section.divider {
+  background: linear-gradient(160deg, $teal 0%, $teal-dark 100%);
+  color: $base3;
+  text-align: center; // dividers typically read well centered
+
+  h1 { font-size: 2.5em; }   // revert 75% scaling
+  h2 { font-size: 1.9em; }
+  h3 { font-size: 1.3em; }
+  h4 { font-size: 1em; }
+
+  h1, h2, h3, h4 {
+    color: $base3;
+    text-shadow: none;
+  }
+
+  a,
+  a:hover {
+    color: $base2;
+  }
+
+  p,
+  li {
+    color: $base2;
+  }
+}
+
+// Optional: support data-background based dividers too
+.reveal .slides section[data-background-color="#00796b"],
+.reveal .slides section[data-background-color="#004d40"] {
+  h1 { font-size: 2.5em; }
+  h2 { font-size: 1.9em; }
+  h3 { font-size: 1.3em; }
+  h4 { font-size: 1em; }
+
+  h1, h2, h3, h4 {
+    color: $base3;
+  }
+}
+
